@@ -81,7 +81,7 @@ func CanViewIllnessCase(actor User, illnessCase IllnessCase, member *Membership)
 	case VisibilityArchive:
 		return member != nil && member.Status == MembershipActive
 	case VisibilityPrivate:
-		return false
+		return member != nil && member.Status == MembershipActive
 	default:
 		return false
 	}

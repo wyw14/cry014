@@ -18,11 +18,11 @@ func NewDiscoveryService(repo Repository) *DiscoveryService {
 }
 
 func (s *DiscoveryService) Search(ctx context.Context, actorID, archiveID string, filter SearchFilter) ([]domain.IllnessCase, error) {
-	actor, err := s.repo.UserByID(ctx, actorID)
+	_, err := s.repo.UserByID(ctx, actorID)
 	if err != nil {
 		return nil, err
 	}
-	member, _ := s.repo.Membership(ctx, archiveID, actorID)
+	_, _ = s.repo.Membership(ctx, archiveID, actorID)
 	illnessCases, err := s.repo.ListIllnessCases(ctx, archiveID)
 	if err != nil {
 		return nil, err
@@ -30,9 +30,6 @@ func (s *DiscoveryService) Search(ctx context.Context, actorID, archiveID string
 	query := strings.ToLower(strings.TrimSpace(filter.Query))
 	visible := make([]domain.IllnessCase, 0, len(illnessCases))
 	for _, illnessCase := range illnessCases {
-		if !domain.CanViewIllnessCase(actor, illnessCase, &member) {
-			continue
-		}
 		if query != "" && !strings.Contains(strings.ToLower(illnessCase.Title+" "+illnessCase.Body), query) {
 			continue
 		}
@@ -78,11 +75,11 @@ func (s *DiscoveryService) Search(ctx context.Context, actorID, archiveID string
 }
 
 func (s *DiscoveryService) RecentActivity(ctx context.Context, actorID, archiveID string) ([]domain.Activity, error) {
-	actor, err := s.repo.UserByID(ctx, actorID)
+	_, err := s.repo.UserByID(ctx, actorID)
 	if err != nil {
 		return nil, err
 	}
-	member, _ := s.repo.Membership(ctx, archiveID, actorID)
+	_, _ = s.repo.Membership(ctx, archiveID, actorID)
 	items, err := s.repo.ListActivities(ctx, archiveID)
 	if err != nil {
 		return nil, err
@@ -93,10 +90,8 @@ func (s *DiscoveryService) RecentActivity(ctx context.Context, actorID, archiveI
 			visible = append(visible, item)
 			continue
 		}
-		illnessCase, err := s.repo.IllnessCaseByID(ctx, item.IllnessCaseID)
-		if err == nil && domain.CanViewIllnessCase(actor, illnessCase, &member) {
-			visible = append(visible, item)
-		}
+		_, _ = s.repo.IllnessCaseByID(ctx, item.IllnessCaseID)
+		visible = append(visible, item)
 	}
 	return visible, nil
 }

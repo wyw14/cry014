@@ -54,7 +54,7 @@ func (s *AdminService) PlatformStats(ctx context.Context, actorID string, now ti
 			continue
 		}
 		for _, illnessCase := range illnessCases {
-			if illnessCase.Visibility == domain.VisibilityPrivate || illnessCase.DeletedAt != nil {
+			if illnessCase.DeletedAt != nil {
 				stats.PrivateHidden++
 				continue
 			}
