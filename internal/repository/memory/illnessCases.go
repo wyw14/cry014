@@ -54,7 +54,7 @@ func (s *Store) ListIllnessCases(ctx context.Context, archiveID string) ([]domai
 	defer s.mu.RUnlock()
 	items := make([]domain.IllnessCase, 0, len(s.illnessCases))
 	for _, illnessCase := range s.illnessCases {
-		if illnessCase.ArchiveID == archiveID {
+		if illnessCase.ArchiveID == archiveID && illnessCase.DeletedAt == nil {
 			items = append(items, cloneIllnessCase(illnessCase))
 		}
 	}
