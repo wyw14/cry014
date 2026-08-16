@@ -1,0 +1,2 @@
+import {Card,Tag,Typography} from 'antd';
+export function App(){return <main style={{maxWidth:960,margin:'40px auto',fontFamily:'sans-serif'}}><Typography.Title>匿名城市怪病与处方试验档案站</Typography.Title><Tag color="blue">Go 1.24 API</Tag><Card style={{marginTop:20}}><Typography.Paragraph>匿名病例与访问令牌、症状标签和试验时间线、最小样本统计、附件、导出和审计</Typography.Paragraph><Typography.Text>API: /api/v1 · Health: /healthz · Ready: /readyz</Typography.Text></Card></main>}
