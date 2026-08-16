@@ -169,7 +169,7 @@ func (h *Handler) CreateIllnessCase(c *gin.Context) {
 		writeError(c, err)
 		return
 	}
-	illnessCase, err := h.IllnessCases.Create(c.Request.Context(), appmw.ActorID(c), c.GetHeader("Idempotency-Key"), application.CreateIllnessCaseInput{ArchiveID: c.Param("archiveID"), Title: in.Title, Body: in.Body, Type: in.Type, Visibility: in.Visibility, Priority: in.Priority, Tags: in.Tags, AssigneeID: in.AssigneeID}, appmw.Meta(c))
+	illnessCase, err := h.IllnessCases.Create(c.Request.Context(), appmw.ActorID(c), c.GetHeader("X-Request-ID"), application.CreateIllnessCaseInput{ArchiveID: c.Param("archiveID"), Title: in.Title, Body: in.Body, Type: in.Type, Visibility: in.Visibility, Priority: in.Priority, Tags: in.Tags, AssigneeID: in.AssigneeID}, appmw.Meta(c))
 	if err != nil {
 		writeError(c, err)
 		return
